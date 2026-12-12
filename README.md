@@ -111,23 +111,23 @@ carpool/
 
 ### Backend Package Responsibilities
 
-| Package | Responsibility |
-|---|---|
-| `controller` | Handles browser requests |
-| `service` | Contains business logic |
-| `repository` | Communicates with MySQL |
-| `entity` | Represents database tables |
-| `config` | Security and application configuration |
-| `dto` | Transfers data between application layers |
+| Package      | Responsibility                            |
+| ------------ | ----------------------------------------- |
+| `controller` | Handles browser requests                  |
+| `service`    | Contains business logic                   |
+| `repository` | Communicates with MySQL                   |
+| `entity`     | Represents database tables                |
+| `config`     | Security and application configuration    |
+| `dto`        | Transfers data between application layers |
 
 ### JSP View Organisation
 
-| Folder | Purpose |
-|---|---|
-| `auth` | Login and registration pages |
-| `driver` | Driver profile and ride publishing pages |
-| `rides` | Ride search and details pages |
-| `bookings` | Booking management pages |
+| Folder     | Purpose                                  |
+| ---------- | ---------------------------------------- |
+| `auth`     | Login and registration pages             |
+| `driver`   | Driver profile and ride publishing pages |
+| `rides`    | Ride search and details pages            |
+| `bookings` | Booking management pages                 |
 
 ## Project Overview
 

@@ -1,0 +1,43 @@
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-dark-olive);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--color-white);
+  color: var(--color-text);
+  border: 1px solid rgba(38, 45, 14, 0.35);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-dark-olive);
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+.form-control.input-error {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-dark-olive);
+  opacity: 0.8;
+}
