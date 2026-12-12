@@ -12,4 +12,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmail(String email);
 
     boolean existsByPhone(String phone);
+
+    // "Is this phone used by anyone OTHER than this user?" Used when editing a profile,
+    // so saving your own unchanged number isn't reported as a duplicate.
+    boolean existsByPhoneAndUserIdNot(String phone, Long userId);
 }

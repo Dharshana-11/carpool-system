@@ -52,7 +52,7 @@ public class SecurityConfig {
                 .loginProcessingUrl("/login")
                 .usernameParameter("email")
                 .passwordParameter("password")
-                .defaultSuccessUrl("/", false)
+                .defaultSuccessUrl("/driver/dashboard", false)
                 .failureUrl("/login?error")
                 .permitAll()
             )

@@ -1,0 +1,31 @@
+<div class="form-group">
+    <form:label path="vehicleNumber">Registration number</form:label>
+    <form:input path="vehicleNumber" cssClass="form-control" cssErrorClass="form-control input-error"
+                maxlength="20" placeholder="e.g. TN 01 AB 1234"/>
+    <form:errors path="vehicleNumber" cssClass="field-error" element="p"/>
+</div>
+
+<div class="form-group">
+    <form:label path="vehicleModel">Vehicle model</form:label>
+    <form:input path="vehicleModel" cssClass="form-control" cssErrorClass="form-control input-error"
+                maxlength="100" placeholder="e.g. Maruti Swift"/>
+    <form:errors path="vehicleModel" cssClass="field-error" element="p"/>
+</div>
+
+<div class="form-row">
+    <div class="form-group">
+        <form:label path="vehicleType">Vehicle type</form:label>
+        <form:select path="vehicleType" cssClass="form-control" cssErrorClass="form-control input-error">
+            <form:option value="" label="Select type"/>
+            <form:options items="${vehicleTypes}"/>
+        </form:select>
+        <form:errors path="vehicleType" cssClass="field-error" element="p"/>
+    </div>
+
+    <div class="form-group">
+        <form:label path="seatingCapacity">Seating capacity</form:label>
+        <form:input path="seatingCapacity" type="number" min="1" max="20"
+                    cssClass="form-control" cssErrorClass="form-control input-error"/>
+        <form:errors path="seatingCapacity" cssClass="field-error" element="p"/>
+    </div>
+</div>
