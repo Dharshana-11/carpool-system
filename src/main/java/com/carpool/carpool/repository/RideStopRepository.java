@@ -15,8 +15,6 @@ public interface RideStopRepository
 
     List<RideStop> findByRideRideIdOrderByStopOrderAsc(Long rideId);
 
-    List<RideStop> findByRideRideIdOrderByStopOrderAsc(Long rideId);
-
     // All stops of all rides of one driver, loaded in a single query (avoids one query per ride)
     List<RideStop> findByRideDriverUserIdOrderByStopOrderAsc(Long driverId);
 

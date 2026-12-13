@@ -28,8 +28,7 @@
 
         <nav id="site-nav" class="nav-links" aria-label="Main navigation">
             <a class="nav-link ${param.nav == 'home' ? 'active' : ''}" href="<c:url value='/'/>">Home</a>
-            <a class="nav-link ${param.nav == 'rides' ? 'active' : ''}" href="<c:url value='/rides'/>">Find Rides</a>
-
+            <a class="nav-link ${param.nav == 'rides' ? 'active' : ''}" href="<c:url value='/rides/search'/>">Find Rides</a>
             <sec:authorize access="isAnonymous()">
                 <a class="btn btn-ghost-light" href="<c:url value='/login'/>">Login</a>
                 <a class="btn btn-primary" href="<c:url value='/register'/>">Register</a>

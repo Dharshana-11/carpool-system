@@ -17,7 +17,7 @@ pageEncoding="UTF-8" %> <%@ taglib prefix="c" uri="jakarta.tags.core" %>
         every trip.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="<c:url value='/rides'/>"
+        <a class="btn btn-primary" href="<c:url value='/rides/search'/>"
           >Find a Ride</a
         >
         <a class="btn btn-secondary" href="<c:url value='/driver/rides/new'/>"

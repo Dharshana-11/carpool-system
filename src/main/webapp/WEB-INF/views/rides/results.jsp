@@ -1,157 +1,126 @@
-
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Available Rides | Carpool</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<jsp:include page="/WEB-INF/views/common/header.jsp">
+    <jsp:param name="title" value="Available Rides"/>
+    <jsp:param name="css" value="ride-results"/>
+    <jsp:param name="nav" value="rides"/>
+</jsp:include>
 
-    <style>
-        :root {
-            --background: #F1FDBC;
-            --dark: #262D0E;
-            --primary: #BEE626;
-            --text: #141412;
-            --card: #D0D49F;
-        }
+<style>
+    :root {
+        --background: #F1FDBC;
+        --dark: #262D0E;
+        --primary: #BEE626;
+        --text: #141412;
+        --card: #D0D49F;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
 
-        body {
-            background: var(--background);
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
-        }
+    body {
+        background: var(--background);
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+    }
 
-        nav {
-            background: var(--dark);
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .container {
+        width: 84%;
+        max-width: 1100px;
+        margin: 55px auto;
+    }
 
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 26px;
-            font-weight: 700;
-        }
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        color: var(--dark);
+        margin-bottom: 12px;
+    }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
+    .subtitle {
+        margin-bottom: 30px;
+        color: #555;
+    }
 
+    .ride-card {
+        background: white;
+        border: 1px solid var(--card);
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .route {
+        font-family: 'Oswald', sans-serif;
+        font-size: 23px;
+        color: var(--dark);
+        margin-bottom: 12px;
+    }
+
+    .details {
+        line-height: 1.9;
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .seats {
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        background: var(--dark);
+        color: white;
+        padding: 12px 22px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .empty {
+        background: white;
+        border-radius: 14px;
+        padding: 40px 25px;
+        text-align: center;
+    }
+
+    .empty h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--dark);
+        margin-bottom: 12px;
+    }
+
+    @media (max-width: 650px) {
         .container {
-            width: 84%;
-            max-width: 1100px;
-            margin: 55px auto;
+            width: 90%;
+            margin: 35px auto;
         }
 
         h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 42px;
-            color: var(--dark);
-            margin-bottom: 12px;
-        }
-
-        .subtitle {
-            margin-bottom: 30px;
-            color: #555;
+            font-size: 32px;
         }
 
         .ride-card {
-            background: white;
-            border: 1px solid var(--card);
-            border-radius: 14px;
-            padding: 25px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            align-items: flex-start;
         }
-
-        .route {
-            font-family: 'Oswald', sans-serif;
-            font-size: 23px;
-            color: var(--dark);
-            margin-bottom: 12px;
-        }
-
-        .details {
-            line-height: 1.9;
-            font-size: 14px;
-        }
-
-        .price {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--dark);
-        }
-
-        .seats {
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .back-btn {
-            display: inline-block;
-            margin-top: 15px;
-            background: var(--dark);
-            color: white;
-            padding: 12px 22px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .empty {
-            background: white;
-            border-radius: 14px;
-            padding: 40px 25px;
-            text-align: center;
-        }
-
-        .empty h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--dark);
-            margin-bottom: 12px;
-        }
-
-        @media (max-width: 650px) {
-            .container {
-                width: 90%;
-                margin: 35px auto;
-            }
-
-            h1 {
-                font-size: 32px;
-            }
-
-            .ride-card {
-                align-items: flex-start;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<nav>
-    <div class="logo">Carpool.</div>
-    <a href="${pageContext.request.contextPath}/">Home</a>
-</nav>
+    }
+</style>
 
 <main class="container">
 
@@ -184,16 +153,16 @@
                         </div>
 
                         <a href="${pageContext.request.contextPath}/rides/details/${ride.rideId}"
-   style="display:inline-block;
-          margin-top:15px;
-          padding:10px 18px;
-          background:#BEE626;
-          color:#262D0E;
-          text-decoration:none;
-          border-radius:7px;
-          font-weight:600;">
-    VIEW DETAILS →
-</a>
+                           style="display:inline-block;
+                                  margin-top:15px;
+                                  padding:10px 18px;
+                                  background:#BEE626;
+                                  color:#262D0E;
+                                  text-decoration:none;
+                                  border-radius:7px;
+                                  font-weight:600;">
+                            VIEW DETAILS →
+                        </a>
 
                         <p class="seats">
                             ${ride.availableSeats} seats available
@@ -221,5 +190,4 @@
 
 </main>
 
-</body>
-</html>
+<jsp:include page="/WEB-INF/views/common/footer.jsp"/>

@@ -1,181 +1,133 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<jsp:include page="/WEB-INF/views/common/header.jsp">
+    <jsp:param name="title" value="Ride Details"/>
+    <jsp:param name="css" value="ride-details"/>
+    <jsp:param name="nav" value="rides"/>
+</jsp:include>
 
-    <title>Ride Details | Carpool</title>
+<style>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    .details-container {
+        width: 100%;
+        max-width: 850px;
+        margin: 55px auto;
+        padding: 0 20px;
+    }
 
-    <style>
-        :root {
-            --background: #F1FDBC;
-            --dark: #262D0E;
-            --primary: #BEE626;
-            --text: #141412;
-            --sage: #D0D49F;
+    .details-container h1 {
+        font-family: var(--font-heading);
+        color: var(--color-dark-olive);
+        font-size: 42px;
+        margin-bottom: 25px;
+    }
+
+    .details-container .card {
+        background: var(--color-white);
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid var(--color-muted);
+        margin-bottom: 22px;
+    }
+
+    .details-container h2 {
+        font-family: var(--font-section);
+        color: var(--color-dark-olive);
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    .details-container .route {
+        font-family: var(--font-heading);
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--color-dark-olive);
+        margin-bottom: 18px;
+    }
+
+    .details-container .info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .details-container .info-item {
+        padding: 14px;
+        background: var(--color-background);
+        border-radius: 9px;
+    }
+
+    .details-container .info-item span {
+        display: block;
+        font-size: 12px;
+        color: #555;
+        margin-bottom: 7px;
+    }
+
+    .details-container .info-item strong {
+        font-size: 15px;
+    }
+
+    .details-container .description {
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .details-container .price {
+        font-size: 27px;
+        color: var(--color-dark-olive);
+        font-weight: 700;
+    }
+
+    .details-container .book-btn {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        background: var(--color-primary);
+        color: var(--color-dark-olive);
+        border: none;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 15px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .details-container .book-btn:hover {
+        background: var(--color-dark-olive);
+        color: white;
+    }
+
+    .details-container .back {
+        display: inline-block;
+        margin-bottom: 22px;
+        color: var(--color-dark-olive);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    @media(max-width: 600px) {
+        .details-container .info {
+            grid-template-columns: 1fr;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .details-container h1 {
+            font-size: 33px;
         }
 
-        body {
-            background: var(--background);
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
+        .details-container .card {
+            padding: 22px;
         }
+    }
 
-        nav {
-            background: var(--dark);
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+</style>
 
-        .logo {
-            color: var(--primary);
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-            font-weight: 700;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 55px auto;
-            padding: 0 20px;
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            color: var(--dark);
-            font-size: 42px;
-            margin-bottom: 25px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 16px;
-            border: 1px solid var(--sage);
-            margin-bottom: 22px;
-        }
-
-        h2 {
-            font-family: 'Oswald', sans-serif;
-            color: var(--dark);
-            margin-bottom: 20px;
-            font-size: 22px;
-        }
-
-        .route {
-            font-family: 'Playfair Display', serif;
-            font-size: 25px;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 18px;
-        }
-
-        .info {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-        }
-
-        .info-item {
-            padding: 14px;
-            background: var(--background);
-            border-radius: 9px;
-        }
-
-        .info-item span {
-            display: block;
-            font-size: 12px;
-            color: #555;
-            margin-bottom: 7px;
-        }
-
-        .info-item strong {
-            font-size: 15px;
-        }
-
-        .description {
-            line-height: 1.7;
-            color: #555;
-        }
-
-        .price {
-            font-size: 27px;
-            color: var(--dark);
-            font-weight: 700;
-        }
-
-        .book-btn {
-            display: block;
-            width: 100%;
-            padding: 16px;
-            background: var(--primary);
-            color: var(--dark);
-            border: none;
-            border-radius: 9px;
-            font-weight: 700;
-            font-size: 15px;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .book-btn:hover {
-            background: var(--dark);
-            color: white;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 22px;
-            color: var(--dark);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        @media(max-width: 600px) {
-            .info {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 33px;
-            }
-
-            .card {
-                padding: 22px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<nav>
-    <div class="logo">Carpool.</div>
-    <a href="${pageContext.request.contextPath}/">Home</a>
-</nav>
-
-<main class="container">
+<main class="details-container">
 
     <a class="back"
-       href="${pageContext.request.contextPath}/rides/search">
+       href="<c:url value='/rides/search'/>">
         ← Back to Search
     </a>
 
@@ -282,5 +234,4 @@
 
 </main>
 
-</body>
-</html>
+<jsp:include page="/WEB-INF/views/common/footer.jsp"/>

@@ -8,7 +8,7 @@
         </div>
         <nav class="footer-links" aria-label="Footer navigation">
             <a href="<c:url value='/'/>">Home</a>
-            <a href="<c:url value='/rides'/>">Find Rides</a>
+            <a href="<c:url value='/rides/search'/>">Find Rides</a>
         </nav>
     </div>
 </footer>
