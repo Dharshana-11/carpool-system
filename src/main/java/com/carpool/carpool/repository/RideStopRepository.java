@@ -1,13 +1,19 @@
 package com.carpool.carpool.repository;
 
-import com.carpool.carpool.entity.RideStop;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
 
-public interface RideStopRepository extends JpaRepository<RideStop, Long> {
+import com.carpool.carpool.entity.RideStop;
+
+public interface RideStopRepository
+        extends JpaRepository<RideStop, Long> {
+
+    List<RideStop> findByRideRideIdOrderByStopOrderAsc(Long rideId);
 
     List<RideStop> findByRideRideIdOrderByStopOrderAsc(Long rideId);
 
