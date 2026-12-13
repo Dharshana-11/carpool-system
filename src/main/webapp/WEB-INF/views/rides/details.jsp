@@ -1,237 +1,64 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-
 <jsp:include page="/WEB-INF/views/common/header.jsp">
     <jsp:param name="title" value="Ride Details"/>
-    <jsp:param name="css" value="ride-details"/>
+    <jsp:param name="css" value="bookings"/>
     <jsp:param name="nav" value="rides"/>
 </jsp:include>
+<main class="site-main page">
+    <div class="container m3-narrow">
+        <a href="<c:url value='/rides/search'/>">&larr; Back to search</a>
+        <div class="page-header"><h1>Ride details</h1></div>
+        <jsp:include page="/WEB-INF/views/common/flash.jsp"/>
 
-<style>
+        <section class="card m3-section">
+            <h2 class="card-title">Journey</h2>
+            <h2><c:out value="${ride.source}"/> &rarr; <c:out value="${ride.destination}"/></h2>
+            <p>Date: <c:out value="${ride.departureDate}"/></p>
+            <p>Time: <c:out value="${ride.departureTime}"/></p>
+            <p>Available seats: ${ride.availableSeats}</p>
+            <p class="m3-amount">&#8377;<c:out value="${ride.pricePerSeat}"/> per seat</p>
+            <p><c:out value="${ride.description}"/></p>
+        </section>
 
-    .details-container {
-        width: 100%;
-        max-width: 850px;
-        margin: 55px auto;
-        padding: 0 20px;
-    }
+        <section class="card m3-section">
+            <h2 class="card-title">Driver and vehicle</h2>
+            <p>Driver: <c:out value="${ride.driver.fullName}"/></p>
+            <p>Rating: <c:out value="${driverRating}"/></p>
+            <c:if test="${not empty pageContext.request.userPrincipal}">
+                <p><a href="<c:url value='/reviews/user/${ride.driver.userId}'/>">Read driver reviews</a></p>
+            </c:if>
+            <p>Vehicle: <c:out value="${ride.vehicle.vehicleModel}"/> (<c:out value="${ride.vehicle.vehicleType}"/>)</p>
+            <p>Number: <c:out value="${ride.vehicle.vehicleNumber}"/></p>
+            <p>Seating capacity: ${ride.vehicle.seatingCapacity}</p>
+        </section>
 
-    .details-container h1 {
-        font-family: var(--font-heading);
-        color: var(--color-dark-olive);
-        font-size: 42px;
-        margin-bottom: 25px;
-    }
-
-    .details-container .card {
-        background: var(--color-white);
-        padding: 30px;
-        border-radius: 16px;
-        border: 1px solid var(--color-muted);
-        margin-bottom: 22px;
-    }
-
-    .details-container h2 {
-        font-family: var(--font-section);
-        color: var(--color-dark-olive);
-        margin-bottom: 20px;
-        font-size: 22px;
-    }
-
-    .details-container .route {
-        font-family: var(--font-heading);
-        font-size: 25px;
-        font-weight: 700;
-        color: var(--color-dark-olive);
-        margin-bottom: 18px;
-    }
-
-    .details-container .info {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 22px;
-    }
-
-    .details-container .info-item {
-        padding: 14px;
-        background: var(--color-background);
-        border-radius: 9px;
-    }
-
-    .details-container .info-item span {
-        display: block;
-        font-size: 12px;
-        color: #555;
-        margin-bottom: 7px;
-    }
-
-    .details-container .info-item strong {
-        font-size: 15px;
-    }
-
-    .details-container .description {
-        line-height: 1.7;
-        color: #555;
-    }
-
-    .details-container .price {
-        font-size: 27px;
-        color: var(--color-dark-olive);
-        font-weight: 700;
-    }
-
-    .details-container .book-btn {
-        display: block;
-        width: 100%;
-        padding: 16px;
-        background: var(--color-primary);
-        color: var(--color-dark-olive);
-        border: none;
-        border-radius: 9px;
-        font-weight: 700;
-        font-size: 15px;
-        text-align: center;
-        text-decoration: none;
-        cursor: pointer;
-    }
-
-    .details-container .book-btn:hover {
-        background: var(--color-dark-olive);
-        color: white;
-    }
-
-    .details-container .back {
-        display: inline-block;
-        margin-bottom: 22px;
-        color: var(--color-dark-olive);
-        text-decoration: none;
-        font-weight: 600;
-    }
-
-    @media(max-width: 600px) {
-        .details-container .info {
-            grid-template-columns: 1fr;
-        }
-
-        .details-container h1 {
-            font-size: 33px;
-        }
-
-        .details-container .card {
-            padding: 22px;
-        }
-    }
-
-</style>
-
-<main class="details-container">
-
-    <a class="back"
-       href="<c:url value='/rides/search'/>">
-        ← Back to Search
-    </a>
-
-    <h1>Ride Details</h1>
-
-    <div class="card">
-
-        <h2>JOURNEY INFORMATION</h2>
-
-        <div class="route">
-            ${ride.source} → ${ride.destination}
-        </div>
-
-        <div class="info">
-
-            <div class="info-item">
-                <span>Departure Date</span>
-                <strong>${ride.departureDate}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Departure Time</span>
-                <strong>${ride.departureTime}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Available Seats</span>
-                <strong>${ride.availableSeats}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Price Per Seat</span>
-                <strong>₹ ${ride.pricePerSeat}</strong>
-            </div>
-
-        </div>
-
+        <section class="card">
+            <h2 class="card-title">Booking</h2>
+            <c:if test="${not empty booking}">
+                <p>Your booking: <span class="m3-badge m3-${booking.status}"><c:out value="${booking.status}"/></span>
+                    <a href="<c:url value='/bookings/my-bookings'/>">View my bookings</a></p>
+            </c:if>
+            <c:choose>
+                <c:when test="${ownRide}"><p>This is your own ride.</p></c:when>
+                <c:when test="${not open}"><p>This ride is not accepting bookings.</p></c:when>
+                <c:when test="${empty pageContext.request.userPrincipal}">
+                    <a class="btn btn-primary btn-block" href="<c:url value='/login'/>">Log in to book</a>
+                </c:when>
+                <c:when test="${canRequest}">
+                    <form method="post" action="<c:url value='/bookings'/>">
+                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                        <input type="hidden" name="rideId" value="${ride.rideId}">
+                        <div class="form-group">
+                            <label for="seatsRequested">Seats required</label>
+                            <input class="form-control" type="number" id="seatsRequested" name="seatsRequested"
+                                   min="1" max="${ride.availableSeats}" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Request to book</button>
+                    </form>
+                </c:when>
+            </c:choose>
+        </section>
     </div>
-
-    <div class="card">
-
-        <h2>DRIVER INFORMATION</h2>
-
-        <div class="info">
-
-            <div class="info-item">
-                <span>Driver Name</span>
-                <strong>${ride.driver.fullName}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Driver Email</span>
-                <strong>${ride.driver.email}</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="card">
-
-        <h2>VEHICLE INFORMATION</h2>
-
-        <div class="info">
-
-            <div class="info-item">
-                <span>Vehicle Model</span>
-                <strong>${ride.vehicle.vehicleModel}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Vehicle Number</span>
-                <strong>${ride.vehicle.vehicleNumber}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Vehicle Type</span>
-                <strong>${ride.vehicle.vehicleType}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Seating Capacity</span>
-                <strong>${ride.vehicle.seatingCapacity}</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="card">
-
-        <h2>ADDITIONAL INFORMATION</h2>
-
-        <p class="description">
-            ${ride.description}
-        </p>
-
-    </div>
-
-    <button class="book-btn" type="button"
-            onclick="alert('Booking integration will be connected with Member 3.')">
-        REQUEST TO BOOK
-    </button>
-
 </main>
-
 <jsp:include page="/WEB-INF/views/common/footer.jsp"/>

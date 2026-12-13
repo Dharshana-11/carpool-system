@@ -15,6 +15,7 @@ import com.carpool.carpool.repository.UserRepository;
 import com.carpool.carpool.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
@@ -44,14 +45,17 @@ public class RideService {
     private final UserRepository userRepository;
     private final BookingRepository bookingRepository;
 
+    private final BookingService bookingService;
+
     public RideService(RideRepository rideRepository, RideStopRepository rideStopRepository,
                        VehicleRepository vehicleRepository, UserRepository userRepository,
-                       BookingRepository bookingRepository) {
+                       BookingRepository bookingRepository, BookingService bookingService) {
         this.rideRepository = rideRepository;
         this.rideStopRepository = rideStopRepository;
         this.vehicleRepository = vehicleRepository;
         this.userRepository = userRepository;
         this.bookingRepository = bookingRepository;
+        this.bookingService = bookingService;
     }
 
     // ---------- Publish ----------
@@ -105,9 +109,9 @@ public class RideService {
         return form;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public void updateRide(Long rideId, Long driverId, RideCreateRequest request) {
-        Ride ride = findOwnedRide(rideId, driverId);
+        Ride ride = findOwnedRideForUpdate(rideId, driverId);
         if (!ACTIVE.equals(ride.getStatus())) {
             throw new BusinessRuleException(null, "Only active rides can be edited.");
         }
@@ -136,14 +140,20 @@ public class RideService {
     // ---------- Cancel ----------
 
     /** Soft cancel: the row is kept. Booking rows are not touched (contract option B). */
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public void cancelRide(Long rideId, Long driverId) {
-        Ride ride = findOwnedRide(rideId, driverId);
+        Ride ride = findOwnedRideForUpdate(rideId, driverId);
         if (!ACTIVE.equals(ride.getStatus())) {
             throw new BusinessRuleException(null, "Only active rides can be cancelled.");
         }
         ride.setStatus(CANCELLED);
-        rideRepository.save(ride);
+        bookingService.cancelBookingsForRide(rideId);
+    }
+
+    private Ride findOwnedRideForUpdate(Long rideId, Long driverId) {
+        return rideRepository.findByIdForUpdate(rideId)
+                .filter(r -> r.getDriver().getUserId().equals(driverId))
+                .orElseThrow(() -> new ResourceNotFoundException("Ride not found"));
     }
 
     // ---------- Queries ----------

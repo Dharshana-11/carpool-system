@@ -38,6 +38,8 @@
                 <a class="nav-link ${param.nav == 'dashboard' ? 'active' : ''}" href="<c:url value='/driver/dashboard'/>">Dashboard</a>
                 <a class="nav-link ${param.nav == 'vehicles' ? 'active' : ''}" href="<c:url value='/driver/vehicles'/>">Vehicles</a>
                 <a class="nav-link ${param.nav == 'myrides' ? 'active' : ''}" href="<c:url value='/driver/rides'/>">My Rides</a>
+                <a class="nav-link ${param.nav == 'bookings' ? 'active' : ''}" href="<c:url value='/bookings/my-bookings'/>">Bookings</a>
+                <a class="nav-link ${param.nav == 'reviews' ? 'active' : ''}" href="<c:url value='/reviews'/>">Reviews</a>
                 <a class="nav-link ${param.nav == 'profile' ? 'active' : ''}" href="<c:url value='/profile'/>">Profile</a>
                 <form class="logout-form" method="post" action="<c:url value='/logout'/>">
                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">

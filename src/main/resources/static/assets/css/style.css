@@ -331,3 +331,10 @@ a {
     padding: 12px 4px;
   }
 }
+
+@media (min-width: 761px) {
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
