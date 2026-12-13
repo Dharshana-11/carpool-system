@@ -41,3 +41,11 @@
   color: var(--color-dark-olive);
   opacity: 0.8;
 }
+
+.form-control[readonly] {
+  background: rgba(255, 255, 255, 0.55);
+  cursor: not-allowed;
+}
+.form-card {
+  max-width: 560px;
+}

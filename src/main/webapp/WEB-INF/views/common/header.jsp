@@ -36,7 +36,10 @@
             </sec:authorize>
 
             <sec:authorize access="isAuthenticated()">
-                <%-- Dashboard and Profile links are added in Phases 3 and 5, when those pages exist --%>
+                <a class="nav-link ${param.nav == 'dashboard' ? 'active' : ''}" href="<c:url value='/driver/dashboard'/>">Dashboard</a>
+                <a class="nav-link ${param.nav == 'vehicles' ? 'active' : ''}" href="<c:url value='/driver/vehicles'/>">Vehicles</a>
+                <a class="nav-link ${param.nav == 'myrides' ? 'active' : ''}" href="<c:url value='/driver/rides'/>">My Rides</a>
+                <a class="nav-link ${param.nav == 'profile' ? 'active' : ''}" href="<c:url value='/profile'/>">Profile</a>
                 <form class="logout-form" method="post" action="<c:url value='/logout'/>">
                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                     <button class="btn btn-ghost-light" type="submit">Logout</button>

@@ -1,0 +1,79 @@
+<div class="form-group">
+    <label for="vehicleId">Vehicle</label>
+    <select id="vehicleId" name="vehicleId" class="form-control">
+        <option value="">Select a vehicle</option>
+        <c:forEach var="v" items="${vehicles}">
+            <option value="${v.vehicleId}" data-capacity="${v.seatingCapacity}"
+                    ${v.vehicleId == rideCreateRequest.vehicleId ? 'selected' : ''}>
+                <c:out value="${v.vehicleModel} - ${v.vehicleNumber} (${v.seatingCapacity} seats)"/>
+            </option>
+        </c:forEach>
+    </select>
+    <form:errors path="vehicleId" cssClass="field-error" element="p"/>
+</div>
+
+<div class="form-row">
+    <div class="form-group">
+        <form:label path="source">From (source)</form:label>
+        <form:input path="source" cssClass="form-control" cssErrorClass="form-control input-error"
+                    maxlength="150" placeholder="e.g. Chennai"/>
+        <form:errors path="source" cssClass="field-error" element="p"/>
+    </div>
+    <div class="form-group">
+        <form:label path="destination">To (destination)</form:label>
+        <form:input path="destination" cssClass="form-control" cssErrorClass="form-control input-error"
+                    maxlength="150" placeholder="e.g. Pondicherry"/>
+        <form:errors path="destination" cssClass="field-error" element="p"/>
+    </div>
+</div>
+
+<div class="form-group">
+    <label>Intermediate stops <span class="optional">(optional)</span></label>
+    <p class="field-hint">List stops in the order you will pass them. Up to 10.</p>
+    <div id="stops-list">
+        <c:forEach var="stop" items="${rideCreateRequest.stops}" varStatus="st">
+            <div class="stop-row">
+                <span class="stop-number">${st.index + 1}</span>
+                <input class="form-control" type="text" name="stops[${st.index}]" maxlength="150"
+                       value="<c:out value='${stop}'/>" aria-label="Intermediate stop ${st.index + 1}">
+                <button type="button" class="btn btn-outline btn-small remove-stop">Remove</button>
+            </div>
+        </c:forEach>
+    </div>
+    <button type="button" id="add-stop" class="btn btn-secondary btn-small">+ Add stop</button>
+    <form:errors path="stops" cssClass="field-error" element="p"/>
+</div>
+
+<div class="form-row">
+    <div class="form-group">
+        <form:label path="departureDate">Departure date</form:label>
+        <form:input path="departureDate" type="date" cssClass="form-control" cssErrorClass="form-control input-error"/>
+        <form:errors path="departureDate" cssClass="field-error" element="p"/>
+    </div>
+    <div class="form-group">
+        <form:label path="departureTime">Departure time</form:label>
+        <form:input path="departureTime" type="time" cssClass="form-control" cssErrorClass="form-control input-error"/>
+        <form:errors path="departureTime" cssClass="field-error" element="p"/>
+    </div>
+</div>
+
+<div class="form-row">
+    <div class="form-group">
+        <form:label path="totalSeats">Total seats offered</form:label>
+        <form:input path="totalSeats" type="number" min="1" cssClass="form-control" cssErrorClass="form-control input-error"/>
+        <p class="field-hint" id="capacity-hint"></p>
+        <form:errors path="totalSeats" cssClass="field-error" element="p"/>
+    </div>
+    <div class="form-group">
+        <form:label path="pricePerSeat">Price per seat (&#8377;)</form:label>
+        <form:input path="pricePerSeat" type="number" min="0" step="0.01" cssClass="form-control" cssErrorClass="form-control input-error"/>
+        <form:errors path="pricePerSeat" cssClass="field-error" element="p"/>
+    </div>
+</div>
+
+<div class="form-group">
+    <form:label path="description">Description <span class="optional">(optional)</span></form:label>
+    <form:textarea path="description" cssClass="form-control" cssErrorClass="form-control input-error"
+                   maxlength="500" placeholder="Luggage space, pick-up point, preferences..."/>
+    <form:errors path="description" cssClass="field-error" element="p"/>
+</div>
